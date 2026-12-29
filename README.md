@@ -63,7 +63,9 @@ you can.
 Version 0.9.0 removed `SparseTypedFastBitSet`. Use `TypedFastBitSet` instead: it has the same methods.
 Note that `array()`, `forEach` and iteration always return values in increasing order, and that memory usage
 depends on the largest value. For very large and very sparse sets, consider
-[roaring-node](https://github.com/RoaringBitmap/roaring-node).
+[roaring-node](https://github.com/RoaringBitmap/roaring-node) (native code, for Node.js) or
+[jsroaring](https://github.com/RoaringBitmap/jsroaring) (pure JavaScript). With jsroaring, you can convert quickly:
+`RoaringBitmap32.fromWords(bitset.words)` and `TypedFastBitSet.fromWords(bitmap.toWords())`.
 
 ## API
 
@@ -302,6 +304,7 @@ If you like this library, you might also like:
 
 - https://github.com/lemire/FastBitSet.js
 - https://github.com/RoaringBitmap/roaring-node — Roaring Bitmaps for Node.js, potentially faster for very large or very sparse sets
+- https://github.com/RoaringBitmap/jsroaring — Roaring Bitmaps in pure JavaScript, with fast conversions from and to TypedFastBitSet
 - https://github.com/lemire/FastPriorityQueue.js
 - https://github.com/lemire/StablePriorityQueue.js
 - https://github.com/lemire/FastIntegerCompression.js

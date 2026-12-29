@@ -1,30 +1,5 @@
 import { bitsetTest } from "./testUtils";
-import { SparseTypedFastBitSet } from "./SparseTypedFastBitSet";
 import { TypedFastBitSet } from "./TypedFastBitSet";
-
-describe("sparse biggest logic", () => {
-  it("Testing sparse addRange/removeRange", () => {
-    const mb = new SparseTypedFastBitSet([0, 1, 3]);
-
-    // biggest is first
-    expect(mb.array()).toEqual([3, 0, 1]);
-
-    mb.addRange(3, 6);
-    expect(mb.array()).toEqual([5, 0, 1, 3, 4]);
-
-    mb.add(2);
-
-    expect(mb.array()).toEqual([5, 0, 1, 3, 4, 2]);
-
-    mb.removeRange(5, 10);
-
-    expect(mb.array()).toEqual([4, 0, 1, 3, 2]);
-
-    mb.removeRange(3, 5);
-
-    expect(mb.array()).toEqual([2, 0, 1]);
-  });
-});
 
 describe("fixed bitset logic", () => {
   it("Testing has any in range", () => {

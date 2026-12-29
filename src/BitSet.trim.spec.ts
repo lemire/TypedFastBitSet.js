@@ -1,20 +1,4 @@
 import { bitsetTest } from "./testUtils";
-import { SparseTypedFastBitSet } from "./SparseTypedFastBitSet";
-
-describe("sparse biggest logic", () => {
-  it("Testing sparse trim", () => {
-    const mb = new SparseTypedFastBitSet([0, 1, 2, 3]);
-    expect(mb.array()).toEqual([3, 0, 1, 2]);
-
-    mb.trim(); // will convert to bitset since is dense
-
-    mb.add(2000);
-
-    mb.trim(); // will convert to array since sparse
-
-    expect(mb.array()).toEqual([2000, 1, 2, 3, 0]);
-  });
-});
 
 bitsetTest(({ name, build, arrayEqual }) => {
   describe(name, () => {

@@ -1,5 +1,4 @@
 import { bitsetTest } from "./testUtils";
-import { SparseTypedFastBitSet } from "./SparseTypedFastBitSet";
 import { TypedFastBitSet } from "./TypedFastBitSet";
 
 // Regression tests for https://github.com/lemire/TypedFastBitSet.js/issues/47
@@ -42,53 +41,6 @@ describe("issue 47: TypedFastBitSet ranges", () => {
     expect(b.checkedAdd(261)).toBe(1);
     expect(b.has(261)).toBe(true);
     expect(b.checkedAdd(261)).toBe(0);
-  });
-});
-
-describe("issue 47: SparseTypedFastBitSet", () => {
-  it("flip(0) does not match padding past arraySize", () => {
-    const b = new SparseTypedFastBitSet([12, 31]);
-    b.flip(0);
-    expect(b.array().sort((x, y) => x - y)).toEqual([0, 12, 31]);
-    expect(b.size()).toBe(3);
-  });
-
-  it("flip(x) after remove(x) does not match a stale entry", () => {
-    const b = new SparseTypedFastBitSet([7, 3, 5]);
-    b.remove(5);
-    b.flip(5);
-    expect(b.array().sort((x, y) => x - y)).toEqual([3, 5, 7]);
-    b.flip(5);
-    expect(b.array().sort((x, y) => x - y)).toEqual([3, 7]);
-  });
-
-  it("add after trim() of an empty set", () => {
-    const b = new SparseTypedFastBitSet();
-    b.trim();
-    b.add(48);
-    expect(b.array()).toEqual([48]);
-    expect(b.has(48)).toBe(true);
-  });
-
-  it("addRange after trim() of an empty set", () => {
-    const b = new SparseTypedFastBitSet();
-    b.trim();
-    b.addRange(0, 1000);
-    expect(b.size()).toBe(1000);
-    expect(b.has(0)).toBe(true);
-    expect(b.has(999)).toBe(true);
-    expect(b.has(1000)).toBe(false);
-  });
-
-  it("removeRange in bitset mode removes the last bit of the buffer", () => {
-    const b = new SparseTypedFastBitSet();
-    b.addRange(0, 3000);
-    const internal = b as any;
-    expect(internal.arraySize).toBe(-1); // bitset mode
-    const last = (internal.data.length << 5) - 1;
-    b.add(last);
-    b.removeRange(0, last + 1);
-    expect(b.array()).toEqual([]);
   });
 });
 

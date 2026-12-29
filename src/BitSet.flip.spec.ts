@@ -1,25 +1,4 @@
-import { SparseTypedFastBitSet } from "./SparseTypedFastBitSet";
 import { bitsetTest } from "./testUtils";
-
-describe("sparse biggest logic", () => {
-  it("Testing sparse flip", () => {
-    const mb = new SparseTypedFastBitSet([0, 1, 2, 3]);
-    mb.flip(2);
-    expect(mb.array()).toEqual([3, 0, 1]);
-
-    mb.flip(4);
-    expect(mb.array()).toEqual([4, 0, 1, 3]);
-
-    mb.flip(2);
-    expect(mb.array()).toEqual([4, 0, 1, 3, 2]);
-
-    mb.flip(4);
-    expect(mb.array()).toEqual([3, 0, 1, 2]);
-
-    mb.flip(3);
-    expect(mb.array()).toEqual([2, 0, 1]);
-  });
-});
 
 bitsetTest(({ name, build, arrayEqual }) => {
   describe(name, () => {

@@ -1,21 +1,4 @@
 import { bitsetTest } from "./testUtils";
-import { SparseTypedFastBitSet } from "./SparseTypedFastBitSet";
-
-describe("sparse biggest logic", () => {
-  it("Testing sparse difference", () => {
-    const a1 = [10, 1, 4, 3, 2, 5];
-    const a2 = [1, 5, 10];
-    const mb1 = new SparseTypedFastBitSet(a1);
-    const mb2 = new SparseTypedFastBitSet(a2);
-
-    expect(mb1.array()).toEqual([10, 1, 4, 3, 2, 5]); // making sure next diff won't make next biggest naturally first
-
-    expect(mb1.new_difference(mb2).array()).toEqual([4, 3, 2]);
-    expect(mb1.difference(mb2).array()).toEqual([4, 3, 2]);
-
-    expect(mb1.array()).toEqual([4, 3, 2]);
-  });
-});
 
 bitsetTest(({ name, build, arrayEqual }) => {
   describe(name, () => {

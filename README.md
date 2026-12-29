@@ -60,8 +60,10 @@ and `new_difference`) because they avoid creating a new object, a potentially
 expensive process in JavaScript. For faster code, use as few TypedFastBitSet objects as
 you can.
 
-There is also `SparseTypedFastBitSet` which might perform better depending on the shape of your data.
-This implementation starts as an array of values and switches to a bitset structure once enough entries have been added.
+Version 0.9.0 removed `SparseTypedFastBitSet`. Use `TypedFastBitSet` instead: it has the same methods.
+Note that `array()`, `forEach` and iteration always return values in increasing order, and that memory usage
+depends on the largest value. For very large and very sparse sets, consider
+[roaring-node](https://github.com/RoaringBitmap/roaring-node).
 
 ## API
 
@@ -161,7 +163,6 @@ starting union query benchmark
 roaring x 1,094 ops/sec ±3.58% (38 runs sampled)
 FastBitSet (creates new bitset) x 117 ops/sec ±1.28% (80 runs sampled)
 TypedFastBitSet (creates new bitset) x 194 ops/sec ±1.85% (81 runs sampled)
-SparseTypedFastBitSet (creates new bitset) x 29.50 ops/sec ±3.87% (29 runs sampled)
 mattkrick.fast-bitset (creates new bitset) x 141 ops/sec ±2.29% (70 runs sampled)
 Set x 12.61 ops/sec ±1.31% (36 runs sampled)
 
@@ -169,14 +170,12 @@ starting change (XOR) query benchmark
 roaring x 1,212 ops/sec ±1.99% (39 runs sampled)
 FastBitSet (creates new bitset) x 115 ops/sec ±1.26% (79 runs sampled)
 TypedFastBitSet (creates new bitset) x 180 ops/sec ±1.91% (66 runs sampled)
-SparseTypedFastBitSet (creates new bitset) x 30.00 ops/sec ±2.10% (29 runs sampled)
 mattkrick.fast-bitset (creates new bitset) x 25.04 ops/sec ±1.62% (47 runs sampled)
 Set x 7.73 ops/sec ±1.12% (24 runs sampled)
 
 starting intersection query benchmark
 FastBitSet (creates new bitset) x 6,267 ops/sec ±0.26% (97 runs sampled)
 TypedFastBitSet (creates new bitset) x 9,373 ops/sec ±1.74% (81 runs sampled)
-SparseTypedFastBitSet (creates new bitset) x 8,474 ops/sec ±1.08% (84 runs sampled)
 mattkrick.fast-bitset  (creates new bitset) x 24.87 ops/sec ±1.75% (46 runs sampled)
 roaring x 53,457 ops/sec ±1.97% (74 runs sampled)
 Set x 17.91 ops/sec ±2.25% (46 runs sampled)
@@ -184,13 +183,11 @@ Set x 17.91 ops/sec ±2.25% (46 runs sampled)
 starting difference query benchmark
 FastBitSet (creates new bitset) x 9,956 ops/sec ±0.36% (98 runs sampled)
 TypedFastBitSet (creates new bitset) x 10,244 ops/sec ±2.02% (79 runs sampled)
-SparseTypedFastBitSet (creates new bitset) x 9,940 ops/sec ±1.91% (86 runs sampled)
 Set x 18.79 ops/sec ±0.99% (37 runs sampled)
 
 starting inplace change (XOR) benchmark
 FastBitSet (inplace) x 298 ops/sec ±2.85% (91 runs sampled)
 TypedFastBitSet (inplace) x 365 ops/sec ±1.49% (92 runs sampled)
-SparseTypedFastBitSet (inplace) x 343 ops/sec ±1.25% (92 runs sampled)
 infusion.BitSet.js (inplace) x 2.84 ops/sec ±5.24% (12 runs sampled)
 tdegrunt.BitSet (inplace) x 2.98 ops/sec ±1.78% (12 runs sampled)
 roaring x 1,217 ops/sec ±0.16% (100 runs sampled)
@@ -199,7 +196,6 @@ Set (inplace) x 18.71 ops/sec ±1.77% (37 runs sampled)
 starting inplace union  benchmark
 FastBitSet (inplace) x 335 ops/sec ±2.51% (91 runs sampled)
 TypedFastBitSet (inplace) x 368 ops/sec ±1.50% (91 runs sampled)
-SparseTypedFastBitSet (inplace) x 150 ops/sec ±2.00% (84 runs sampled)
 infusion.BitSet.js (inplace) x 3.08 ops/sec ±2.07% (12 runs sampled)
 tdegrunt.BitSet (inplace) x 3.31 ops/sec ±3.49% (13 runs sampled)
 roaring x 1,576 ops/sec ±0.38% (98 runs sampled)
@@ -208,7 +204,6 @@ Set (inplace) x 36.73 ops/sec ±3.98% (50 runs sampled)
 starting inplace intersection  benchmark
 FastBitSet (inplace) x 25,628 ops/sec ±0.37% (97 runs sampled)
 TypedFastBitSet (inplace) x 27,163 ops/sec ±0.32% (95 runs sampled)
-SparseTypedFastBitSet (inplace) x 25,253 ops/sec ±0.34% (98 runs sampled)
 infusion.BitSet.js (inplace) x 8,735 ops/sec ±0.56% (95 runs sampled)
 tdegrunt.BitSet (inplace) x 8,629 ops/sec ±0.70% (93 runs sampled)
 roaring x 83,231 ops/sec ±0.56% (97 runs sampled)
@@ -219,8 +214,6 @@ FastBitSet (inplace) x 25,658 ops/sec ±0.37% (96 runs sampled)
 FastBitSet (inplace2) x 25,370 ops/sec ±0.34% (100 runs sampled)
 TypedFastBitSet (inplace) x 27,036 ops/sec ±0.42% (94 runs sampled)
 TypedFastBitSet (inplace2) x 218,075,807 ops/sec ±3.59% (80 runs sampled)
-SparseTypedFastBitSet (inplace) x 25,153 ops/sec ±0.47% (96 runs sampled)
-SparseTypedFastBitSet (inplace2) x 36,456,912 ops/sec ±0.53% (96 runs sampled)
 infusion.BitSet.js (inplace) x 136 ops/sec ±4.12% (72 runs sampled)
 tdegrunt.BitSet (inplace) x 136 ops/sec ±3.57% (79 runs sampled)
 roaring x 110,417 ops/sec ±0.23% (98 runs sampled)
@@ -229,7 +222,6 @@ Set (inplace) x 20.17 ops/sec ±3.67% (38 runs sampled)
 starting cardinality benchmark
 FastBitSet x 11,936 ops/sec ±6.39% (81 runs sampled)
 TypedFastBitSet x 16,984 ops/sec ±0.36% (96 runs sampled)
-SparseTypedFastBitSet x 15,468 ops/sec ±0.33% (98 runs sampled)
 infusion.BitSet.js x 11,187 ops/sec ±6.80% (81 runs sampled)
 tdegrunt.BitSet x 10,807 ops/sec ±5.92% (81 runs sampled)
 mattkrick.fast-bitset x 14,236 ops/sec ±0.65% (90 runs sampled)
@@ -239,8 +231,6 @@ FastBitSet (creates new bitset) x 68.00 ops/sec ±0.54% (72 runs sampled)
 FastBitSet (fast way) x 203 ops/sec ±1.24% (89 runs sampled)
 TypedFastBitSet (creates new bitset) x 113 ops/sec ±1.31% (69 runs sampled)
 TypedFastBitSet (fast way) x 210 ops/sec ±0.82% (91 runs sampled)
-SparseTypedFastBitSet (creates new bitset) x 25.38 ops/sec ±7.04% (48 runs sampled)
-SparseTypedFastBitSet (fast way) x 207 ops/sec ±0.67% (90 runs sampled)
 roaring x 132,730 ops/sec ±0.42% (98 runs sampled)
 mattkrick.fast-bitset (creates new bitset) x 22.45 ops/sec ±1.78% (43 runs sampled)
 Set x 21.18 ops/sec ±2.80% (39 runs sampled)
@@ -250,8 +240,6 @@ FastBitSet (creates new bitset) x 3,406 ops/sec ±0.81% (88 runs sampled)
 FastBitSet (fast way) x 9,136 ops/sec ±0.36% (96 runs sampled)
 TypedFastBitSet (creates new bitset) x 6,375 ops/sec ±1.44% (73 runs sampled)
 TypedFastBitSet (fast way) x 7,799 ops/sec ±7.81% (73 runs sampled)
-SparseTypedFastBitSet (creates new bitset) x 5,884 ops/sec ±1.44% (75 runs sampled)
-SparseTypedFastBitSet (fast way) x 10,082 ops/sec ±0.23% (99 runs sampled)
 roaring x 181,699 ops/sec ±0.16% (98 runs sampled)
 mattkrick.fast-bitset (creates new bitset) x 22.29 ops/sec ±1.64% (42 runs sampled)
 Set x 19.29 ops/sec ±1.74% (37 runs sampled)
@@ -261,15 +249,12 @@ FastBitSet (creates new bitset) x 67.90 ops/sec ±0.42% (72 runs sampled)
 FastBitSet (fast way) x 9,579 ops/sec ±0.43% (95 runs sampled)
 TypedFastBitSet (creates new bitset) x 112 ops/sec ±1.16% (67 runs sampled)
 TypedFastBitSet (fast way) x 11,129 ops/sec ±0.63% (93 runs sampled)
-SparseTypedFastBitSet (creates new bitset) x 25.89 ops/sec ±1.79% (48 runs sampled)
-SparseTypedFastBitSet (fast way) x 10,080 ops/sec ±0.35% (96 runs sampled)
 roaring x 184,226 ops/sec ±0.30% (97 runs sampled)
 Set x 27.16 ops/sec ±1.86% (49 runs sampled)
 
 starting dynamic bitmap creation benchmark
 FastBitSet x 639 ops/sec ±4.35% (88 runs sampled)
 TypedFastBitSet x 1,004 ops/sec ±2.76% (90 runs sampled)
-SparseTypedFastBitSet x 452 ops/sec ±2.13% (93 runs sampled)
 infusion.BitSet.js x 527 ops/sec ±2.82% (89 runs sampled)
 tdegrunt.BitSet x 529 ops/sec ±2.77% (91 runs sampled)
 Set x 28.40 ops/sec ±1.44% (52 runs sampled)
@@ -277,7 +262,6 @@ Set x 28.40 ops/sec ±1.44% (52 runs sampled)
 starting query benchmark
 FastBitSet x 267,971,357 ops/sec ±4.56% (78 runs sampled)
 TypedFastBitSet x 277,248,227 ops/sec ±3.60% (79 runs sampled)
-SparseTypedFastBitSet x 270,419,090 ops/sec ±5.64% (76 runs sampled)
 infusion.BitSet.js x 243,560,372 ops/sec ±4.13% (78 runs sampled)
 tdegrunt.BitSet x 250,951,159 ops/sec ±3.95% (77 runs sampled)
 mattkrick.fast-bitset x 265,732,094 ops/sec ±5.79% (75 runs sampled)
@@ -286,23 +270,19 @@ Set x 273,777,755 ops/sec ±4.58% (78 runs sampled)
 starting array extraction benchmark
 FastBitSet x 458 ops/sec ±0.58% (92 runs sampled)
 TypedFastBitSet x 541 ops/sec ±15.18% (83 runs sampled)
-SparseTypedFastBitSet x 478 ops/sec ±0.46% (94 runs sampled)
 mattkrick.fast-bitset x 59.31 ops/sec ±0.70% (63 runs sampled)
 
 starting forEach benchmark
 FastBitSet x 634 ops/sec ±0.39% (96 runs sampled)
 TypedFastBitSet x 416 ops/sec ±1.38% (86 runs sampled)
-SparseTypedFastBitSet x 358 ops/sec ±2.75% (89 runs sampled)
 FastBitSet (via array):
 TypedFastBitSet (via array) x 42.65 ops/sec ±3.74% (57 runs sampled)
-SparseTypedFastBitSet (via array) x 40.93 ops/sec ±9.44% (59 runs sampled)
 mattkrick.fast-bitset x 61.62 ops/sec ±11.95% (66 runs sampled)
 Set x 67.15 ops/sec ±8.87% (71 runs sampled)
 
 starting clone benchmark
 FastBitSet x 11,599 ops/sec ±14.75% (72 runs sampled)
 TypedFastBitSet x 34,875 ops/sec ±1.12% (43 runs sampled)
-SparseTypedFastBitSet x 38,408 ops/sec ±0.81% (36 runs sampled)
 infusion.BitSet.js x 13,320 ops/sec ±0.73% (95 runs sampled)
 mattkrick.fast-bitset x 382 ops/sec ±0.40% (90 runs sampled)
 Set x 154 ops/sec ±0.48% (82 runs sampled)

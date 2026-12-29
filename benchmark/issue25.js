@@ -3,7 +3,7 @@
 
 "use strict";
 
-const { TypedFastBitSet, SparseTypedFastBitSet } = require("../lib");
+const { TypedFastBitSet } = require("../lib");
 const Benchmark = require("benchmark");
 const os = require("os");
 
@@ -13,7 +13,6 @@ const N = 1024 * 1024;
 function ForEachBench() {
   console.log("starting forEach benchmark");
   const tb = new TypedFastBitSet();
-  const stb = new SparseTypedFastBitSet();
   const tb_small = new TypedFastBitSet();
 
   const s = new Set();
@@ -22,7 +21,6 @@ function ForEachBench() {
       tb_small.add(i);
     }
     tb.add(smallgap * i + 5);
-    stb.add(smallgap * i + 5);
   }
 
   const suite = new Benchmark.Suite();
@@ -30,27 +28,12 @@ function ForEachBench() {
   const ms = suite
     .add("TypedFastBitSet-forof", function () {
       let card = 0;
-      for (const element of stb) {
+      for (const element of tb) {
         card++;
       }
       return card;
     })
     .add("TypedFastBitSet-foreach", function () {
-      let card = 0;
-      const inc = function () {
-        card++;
-      };
-      tb.forEach(inc);
-      return card;
-    })
-    .add("SparseTypedFastBitSet-forof", function () {
-      let card = 0;
-      for (const element of stb) {
-        card++;
-      }
-      return card;
-    })
-    .add("SparseTypedFastBitSet-foreach", function () {
       let card = 0;
       const inc = function () {
         card++;

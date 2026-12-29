@@ -1,29 +1,4 @@
 import { bitsetTest } from "./testUtils";
-import { SparseTypedFastBitSet } from "./SparseTypedFastBitSet";
-import { TypedFastBitSet } from "./TypedFastBitSet";
-
-describe("sparse biggest logic", () => {
-  it("Testing biggest works on intersection between sparse and non sparse", () => {
-    const mb1 = new SparseTypedFastBitSet([3, 2, 1, 0]);
-    const mb2 = new TypedFastBitSet([0, 1, 4, 6]);
-
-    expect(mb1.array()).toEqual([3, 2, 1, 0]);
-    expect(mb1.new_intersection(mb2).array()).toEqual([1, 0]);
-
-    expect(mb1.intersection(mb2).array()).toEqual([1, 0]);
-  });
-
-  it("Testing biggest works on intersection between non sparse and sparse", () => {
-    const mb1 = new SparseTypedFastBitSet([0, 1, 4, 6]);
-    const mb2 = new SparseTypedFastBitSet([3, 0, 2, 1]);
-    mb1.addRange(100, 400);
-
-    expect(mb2.array()).toEqual([3, 0, 2, 1]);
-
-    expect(mb1.new_intersection(mb2).array()).toEqual([1, 0]);
-    expect(mb1.intersection(mb2).array()).toEqual([1, 0]);
-  });
-});
 
 bitsetTest(({ name, build, arrayEqual }) => {
   describe(name, () => {

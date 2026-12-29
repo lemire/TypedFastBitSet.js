@@ -15,7 +15,7 @@
   "types": "lib/index.d.ts",
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "build:package": "tsc -p tsconfig.build.json --outDir lib",
+    "build:package": "node -e \"fs.rmSync('lib', { recursive: true, force: true })\" && tsc -p tsconfig.build.json --outDir lib",
     "check:types": "tsc",
     "test": "node --expose-gc ./node_modules/jest/bin/jest",
     "release": "npm run build:package && npm run test && release-it",
